@@ -1,7 +1,29 @@
 [project]
 name = "kb-repo"
 version = "0.1.0"
-description = "Add your description here"
+description = "Git repository scanner, indexer, and real-time watcher daemon for the kb stack."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "kb-core",
+    "pydantic>=2.13.4",
+    "sqlite-utils>=3.39",
+    "typer>=0.21.2",
+    "watchfiles>=0.21.0",
+]
+
+[project.scripts]
+kb-repo = "kb_repo.cli:kb_repo_cli"
+
+[build-system]
+requires = ["uv_build>=0.8.0,<0.9"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+kb-core = { git = "https://github.com/Willmo103/kb-core.git" }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.14.0",
+]
